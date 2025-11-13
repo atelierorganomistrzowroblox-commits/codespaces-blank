@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polskie Koleje - Historia i Nowoczesność</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "🚂";
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        nav {
+            background-color: #2c5aa0;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #1a3a52;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            color: #1a3a52;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #2c5aa0;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            border-left: 4px solid #2c5aa0;
+            padding: 25px;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background-color: #2c5aa0;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #2c5aa0;
+        }
+
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 30px;
+            width: 4px;
+            height: calc(100% + 10px);
+            background-color: #2c5aa0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+        }
+
+        table th, table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #2c5aa0;
+            color: white;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1a3a52 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+        }
+
+        footer {
+            background-color: #1a3a52;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav a {
+                padding: 10px 15px;
+                text-align: center;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚂 Polskie Koleje</h1>
+        <p>Historia, nowoczesność i perspektywy transportu kolejowego w Polsce</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#dzisiaj">Dzisiaj</a></li>
+            <li><a href="#operatorzy">Operatorzy</a></li>
+            <li><a href="#perspektywy">Perspektywy</a></li>
+            <li><a href="#ciekawostki">Ciekawostki</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Historia -->
+        <section id="historia">
+            <h2>Historia Polskich Kolei</h2>
+            <p>Historia kolei w Polsce jest bogatą i fascynującą opowieścią o postępie technicznym, gospodarczych zmianach i społecznych transformacjach.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1842</div>
+                    <p><strong>Pierwsza linia kolejowa w Polsce</strong> - Trasą z Warszawy do Modlina o długości 34 km. Powstała za sprawą spółki Droga Żelazna Warszawsko-Wiedeńska.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1856-1915</div>
+                    <p><strong>Rozwój sieci kolejowej</strong> - Pod zaborami budowanie linii kolejowych odbywało się niezależnie. Carskie Cesarstwo, Niemcy i Austro-Węgry budowały linie z myślą o swoich potrzebach militarnych i gospodarczych.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1921</div>
+                    <p><strong>Ujednoczona Polska Kolej Państwowa</strong> - Po odzyskaniu niepodległości utworzono jedną zdyscyplinowaną sieć kolejową.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1945-1989</div>
+                    <p><strong>Okres PRL</strong> - Koleje były głównym środkiem transportu, ciężko obciążonym, ale stanowiące grzbiet transportu zbiorowego.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2000-2024</div>
+                    <p><strong>Transformacja i modernizacja</strong> - Reformy liberalizacyjne, inwestycje w nowoczesne pociągi, wprowadzenie prywatnych przewoźników, poprawa infrastruktury.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>📌 Fakt:</strong> Polska dysponuje obecnie siecią ponad 18 000 km linii kolejowych, co plasuje nas wśród europejskich liderów pod względem gęstości sieci!
+            </div>
+        </section>
+
+        <!-- Dzisiaj -->
+        <section id="dzisiaj">
+            <h2>Transport Kolejowy Dzisiaj</h2>
+            <p>Współczesne polskie koleje to nowoczesny, dynamicznie rozwijający się system transportu, który stanowi istotny element infrastruktury transportowej kraju.</p>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">18K+</div>
+                    <div class="stat-label">Kilometrów linii</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">200M+</div>
+                    <div class="stat-label">Pasażerów rocznie</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Lokomotyw</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Wagonów pasażerskich</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <div class="icon">🚄</div>
+                    <h3>Transport Pasażerski</h3>
+                    <p>Nowoczesne składy, głównie operowane przez PKP Intercity i Koleje Mazovia. Obejmuje zarówno pociągi regionalne, jak i ekspresowe połączenia między miastami.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🚂</div>
+                    <h3>Transport Towarowy</h3>
+                    <p>PKP Cargo i liczni operatorzy prywatni transportują towary na całym terytorium Polski. Transport kolejowy towarowy stanowi konkurencję dla transportu drogowego.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🛠️</div>
+                    <h3>Infrastruktura</h3>
+                    <p>PKP Polskie Linie Kolejowe utrzymuje i modernizuje sieć kolejową. Aktualnie trwają inwestycje w infrastrukturę, takie jak nowe linie i modernizacja istniejących.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🌍</div>
+                    <h3>Międzynarodowe Połączenia</h3>
+                    <p>Polska, dzięki swojemu położeniu geograficznemu, jest kluczowym hubem transportu kolejowego w Europie Środkowej. Połączenia między krajami zachodnimi a wschodnimi przebiegają przez nasz kraj.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">💡</div>
+                    <h3>Ekologia</h3>
+                    <p>Transport kolejowy to jeden z najmniej zanieczyszczających środowisko sposób transportu. Polska inwestuje w elektryfikację linii i nowoczesne pociągi.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">📱</div>
+                    <h3>Digitalizacja</h3>
+                    <p>Systemy rezerwacji online, aplikacje mobilne, biletomaty - polska kolej stopniowo wchodzi w erę cyfrową dla wygody pasażerów.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Operatorzy -->
+        <section id="operatorzy">
+            <h2>Główni Operatorzy Kolei w Polsce</h2>
+            <p>Polska kolej to wiele przedsiębiorstw pracujących w skoordynowanym ekosystemie transportu kolejowego.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nazwa Operatora</th>
+                        <th>Rodzaj Usług</th>
+                        <th>Charakterystyka</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PKP Intercity</strong></td>
+                        <td>Transport pasażerski</td>
+                        <td>Operator pociągów dalekobieżnych i ekspresowych, połączenia między największymi miastami</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Koleje Mazovia</strong></td>
+                        <td>Transport pasażerski</td>
+                        <td>Transport regionalny w Mazowskiem, obsługa licznych połączeń lokalnych</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PKP Cargo</strong></td>
+                        <td>Transport towarowy</td>
+                        <td>Główny operator transportu towarowego, połączenia krajowe i międzynarodowe</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PKP Polskie Linie Kolejowe</strong></td>
+                        <td>Infrastruktura</td>
+                        <td>Zarządzanie i utrzymanie infrastruktury kolejowej</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Szybka Kolej Miejska (SKM)</strong></td>
+                        <td>Transport miejski</td>
+                        <td>Szybki transport w aglomeracjach, głównie Warszawa, Gdańsk, Trójmiasto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operatorzy Prywatni</strong></td>
+                        <td>Wg umów</td>
+                        <td>Firmy prywatne świadczące usługi transportu pasażerskiego i towarowego</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Perspektywy -->
+        <section id="perspektywy">
+            <h2>Przyszłość Polskich Kolei</h2>
+            <p>Polska kolej stoi przed wieloma wyzwaniami i szansami. Oto główne kierunki rozwoju:</p>
+
+            <h3>🚀 Planowane Inwestycje</h3>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Elektryfikacja</h3>
+                    <p>Systematyczne zwiększenie odsetka zelectryfikowanych linii. Cel to przejście z tradycyjnych paliw na energię elektryczną dla zmniejszenia emisji CO₂.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Nowe Pociągi</h3>
+                    <p>Zakup nowoczesnych składów pasażerskich o wyższej pojemności i komforcie. Inwestycje pochodzą głównie ze środków unijnych.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Modernizacja Linii</h3>
+                    <p>Przebudowa starej infrastruktury, zwiększenie prędkości pociągów, poprawa bezpieczeństwa poprzez systemy automatyki.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Kolej Metropolitalna</h3>
+                    <p>Rozwój szybkich połączeń w aglomeracjach. Projekt warszawskiego metra kolejowego i podobne przedsięwzięcia w innych miastach.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Zielone Paliwa</h3>
+                    <p>Eksperymentowanie z paliwami alternatywnymi, takimi jak wodór, dla pojazdów w liniach nieuelectryfikowanych.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Integracja Transportu</h3>
+                    <p>Tworzenie spójnych systemów transportu zbiorowego, gdzie kolej stanowi grzbiet infrastruktury komunikacyjnej miast.</p>
+                </div>
+            </div>
+
+            <h3>💰 Źródła Finansowania</h3>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>Fundusze Unii Europejskiej</strong> - Przyznawane w ramach polityki spójności i programów infrastrukturalnych</li>
+                <li><strong>Budżet Polski</strong> - Inwestycje krajowe ze środków publicznych</li>
+                <li><strong>Partnerstwo Publiczno-Prywatne</strong> - Zaangażowanie sektora prywatnego w realizację projektów</li>
+                <li><strong>Przychody Operacyjne</strong> - Reinwestycja dochodów z operacyjnej działalności transportowej</li>
+            </ul>
+        </section>
+
+        <!-- Ciekawostki -->
+        <section id="ciekawostki">
+            <h2>Interesujące Fakty o Polskich Kolejach</h2>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3>🏆 Najstarsza Linia</h3>
+                    <p>Linia Warszawa - Modlin z 1842 roku to jedna z najstarszych czynnych linii kolejowych w Europie!</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Najszybszy Pociąg</h3>
+                    <p>Pociągi ExpressInterCity Premium osiągają prędkość do 200 km/h, a docelowo planuje się jeszcze wyższe prędkości.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🌲 Ekologicznie</h3>
+                    <p>Transport jednym pociągiem zastępuje około 50 samochodów osobowych, zmniejszając emisję CO₂ o około 90%!</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎪 Tunele i Wiadukty</h3>
+                    <p>Polska kolej dysponuje setkami tuneli i wiaduktów, w tym spektakularnymi inżynieryjnymi strukturami jak Wiadukt Piesków.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🛤️ Tory Pomnikowe</h3>
+                    <p>W Polsce istnieją zabytkowe linie kolejowe, niektóre z pociągami parowymi, które przyciągają turystów z całego świata!</p>
+                </div>
+
+                <div class="card">
+                    <h3>🌍 Tranzyt Międzynarodowy</h3>
+                    <p>Polska jest strategicznym przejściem dla transportu między Niemcami a Niemcami a Rosją, a także na trasach północ-południe Europy.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>🎓 Ciekawostek Edukacyjna:</strong> Polska ma bogatą tradycję edukacji kolejowej - Szkoła Główna Handlowa i Uniwersytet Techniczny kształcą specjalistów transportu kolejowego od ponad stu lat!
+            </div>
+        </section>
+
+        <section>
+            <h2>Zaproszenie</h2>
+            <p>Polska kolej to ważna część naszej infrastruktury, historii i codziennego życia. Niezależnie od tego, czy podróżujesz na co dzień, czy okazjonalnie - kolej stanowi szybki, wygodny i ekologiczny sposób poruszania się po Polsce i Europie. <strong>Siadź do pociągu i odkryj Polskę z nowej perspektywy!</strong> 🚂</p>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Polskie Koleje - Historia i Nowoczesność</strong></p>
+        <p>© 2024 Strona Informacyjna o Polskich Kolejach</p>
+        <p>Stworzona z pasją do transportu kolejowego 🚂</p>
+    </footer>
+</body>
+</html>
